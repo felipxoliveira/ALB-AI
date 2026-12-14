@@ -46,13 +46,13 @@ O ALB utiliza dois mecanismos de inteligência artificial:
 | Groq — GPT-OSS 20B | Provedor principal, responsável pelas respostas normalmente. |
 | Ollama — Qwen3 1.7B | Modelo executado na própria VPS, configurado como alternativa caso a Groq falhe. |
 
-Essa arquitetura foi pensada para reduzir a dependência de um único provedor. A contingência automática está implementada, mas seu teste completo ainda está pendente.
+Essa arquitetura foi pensada para reduzir a dependência de um único provedor.
 
 ## Memória de conversas
 
 O ALB utiliza SQLite para armazenar perguntas e respostas. Mesmo depois que uma sessão da Alexa é encerrada, ele consegue recuperar informações anteriores.
 
-O sistema mantém até 100 interações por conta e utiliza as últimas seis como contexto para gerar novas respostas. Isso ajuda a controlar o consumo de tokens. A recuperação de informações entre sessões foi testada com sucesso.
+O sistema mantém até 100 interações por conta e utiliza as últimas seis como contexto para gerar novas respostas. Isso ajuda a controlar o consumo de tokens.
 
 ## Site oficial
 
@@ -116,7 +116,7 @@ A memória do ALB fica armazenada localmente, mas parte do contexto é enviada �
 
 ## Autor
 
-**Felipe Albino** — Analista de sistemas, graduado em Análise e Desenvolvimento de Sistemas.
+**Felipe Albino** — graduado em Análise e Desenvolvimento de Sistemas.
 
 [LinkedIn](https://www.linkedin.com/in/felipe-oliveira-curriculo/)
 
