@@ -6,6 +6,8 @@ Assistente pessoal de inteligência artificial integrado à Amazon Alexa, com me
 
 [Site oficial](https://alb.ia.br/) • [Dashboard de monitoramento](https://dashboard.alb.ia.br/)
 
+![Site oficial do ALB](images/01-site-alb.png)
+
 ## Sobre o projeto
 
 O ALB nasceu da ideia de criar meu próprio assistente de inteligência artificial e integrá-lo à Alexa, tornando a experiência de conversar com o dispositivo mais personalizada e contextualizada.
@@ -13,6 +15,8 @@ O ALB nasceu da ideia de criar meu próprio assistente de inteligência artifici
 O objetivo foi construir uma solução que pudesse responder perguntas, manter o contexto de conversas anteriores e ter uma personalidade própria. O nome oficial é ALB, pronunciado “Albi” para facilitar o reconhecimento pela Alexa.
 
 Desenvolvi o projeto para uso pessoal e fins educacionais, colocando em prática conhecimentos de Linux, configuração de VPS, redes, segurança, integração de APIs, programação e monitoramento de serviços. A proposta não é substituir completamente a Alexa, mas ampliar suas possibilidades por meio de uma Skill personalizada.
+
+![Apresentação do projeto](images/02-projeto.png)
 
 ## Como funciona?
 
@@ -37,6 +41,8 @@ flowchart TD
     H --> I[Dashboard web]
 ```
 
+![Integração com a Amazon Alexa](images/06-alexa.png)
+
 ## Inteligência híbrida
 
 O ALB utiliza dois mecanismos de inteligência artificial:
@@ -46,19 +52,23 @@ O ALB utiliza dois mecanismos de inteligência artificial:
 | Groq — GPT-OSS 20B | Provedor principal, responsável pelas respostas normalmente. |
 | Ollama — Qwen3 1.7B | Modelo executado na própria VPS, configurado como alternativa caso a Groq falhe. |
 
-Essa arquitetura foi pensada para reduzir a dependência de um único provedor.
+Essa arquitetura foi pensada para reduzir a dependência de um único provedor. A contingência automática está implementada, mas seu teste completo ainda está pendente.
 
 ## Memória de conversas
 
 O ALB utiliza SQLite para armazenar perguntas e respostas. Mesmo depois que uma sessão da Alexa é encerrada, ele consegue recuperar informações anteriores.
 
-O sistema mantém até 100 interações por conta e utiliza as últimas seis como contexto para gerar novas respostas. Isso ajuda a controlar o consumo de tokens.
+O sistema mantém até 100 interações por conta e utiliza as últimas seis como contexto para gerar novas respostas. Isso ajuda a controlar o consumo de tokens. A recuperação de informações entre sessões foi testada com sucesso.
+
+![Demonstração da memória do ALB](images/07-memoria.png)
 
 ## Site oficial
 
 O site apresenta o projeto, sua arquitetura e as tecnologias utilizadas. Sua identidade visual é composta por um núcleo vermelho de partículas com rotação tridimensional, brilho e reações ao movimento do mouse.
 
 Também possui um mini terminal interativo com comandos informativos sobre o ALB. Esse terminal funciona no navegador e não permite executar comandos reais na VPS.
+
+![Terminal interativo do ALB](images/03-terminal.png)
 
 Acesse: https://alb.ia.br/
 
@@ -75,6 +85,14 @@ O painel exibe:
 - Núcleo 3D interativo ao fundo, seguindo a identidade do site.
 
 Os dados vêm de uma API de monitoramento independente, que coleta informações do Linux e consulta os registros de consumo. O dashboard não faz novas chamadas aos modelos de IA para atualizar seus gráficos.
+
+### Consumo de inteligência artificial
+
+![Consumo de tokens e gráficos](images/04-dashboard-tokens.png)
+
+### Recursos do servidor
+
+![Monitoramento da infraestrutura](images/05-dashboard-infra.png)
 
 Acesse: https://dashboard.alb.ia.br/
 
@@ -102,6 +120,12 @@ Um dos principais desafios foi fazer a Alexa encaminhar corretamente perguntas n
 
 Com o dashboard, aprendi a coletar e apresentar métricas reais da infraestrutura e do consumo de IA, mantendo o monitoramento separado do serviço principal.
 
+### Infraestrutura em funcionamento
+
+A captura abaixo apresenta informações do servidor Linux, seus recursos, serviços e verificações de segurança.
+
+![Infraestrutura e serviços Linux](images/08-servicos-linux.png)
+
 ## Segurança e privacidade
 
 O painel público disponibiliza métricas de monitoramento, sem acesso ao terminal real, às chaves de API ou ao histórico de conversas. As APIs internas permanecem em portas locais, e o Nginx encaminha somente as rotas autorizadas. O ambiente utiliza HTTPS, autenticação SSH por chave e proteção contra excesso de requisições.
@@ -116,7 +140,7 @@ A memória do ALB fica armazenada localmente, mas parte do contexto é enviada �
 
 ## Autor
 
-**Felipe Albino** — graduado em Análise e Desenvolvimento de Sistemas.
+**Felipe Albino** — Analista de sistemas, graduado em Análise e Desenvolvimento de Sistemas.
 
 [LinkedIn](https://www.linkedin.com/in/felipe-oliveira-curriculo/)
 
