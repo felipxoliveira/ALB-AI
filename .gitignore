@@ -1,0 +1,36 @@
+# Credenciais e variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Bancos de dados
+*.sqlite3
+*.sqlite
+*.db
+
+# Ambiente virtual Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Logs e backups
+*.log
+logs/
+backups/
+*.backup
+*.bak
+
+# Certificados e chaves privadas
+*.pem
+*.key
+*.crt
+*.ppk
+id_rsa*
+id_ed25519*
+
+# Arquivos temporários
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
